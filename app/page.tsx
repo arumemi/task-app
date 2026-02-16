@@ -69,7 +69,7 @@ export default function Page() {
             {tasks.length === 0 ? (
               <li className="empty-state">
                 <span className="empty-title">Nenhuma tarefa ainda</span>
-                <span className="empty-subtitle">Adicione sua primeira tarefa</span>
+                <span className="empty-subtitle">Adicione sua primeira tarefa.</span>
               </li>
             ) : (
               tasks.map((task) => (
