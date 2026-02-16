@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task App (Next.js 16 + Jest)
 
-## Getting Started
+Aplicação simples de tarefas criada com **Next.js 16** e **React 19**, com foco em testes unitários de componentes e hooks.
 
-First, run the development server:
+## Tecnologias
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js `16.1.6`
+- React `19.2.3`
+- TypeScript
+- Jest + Testing Library
+- Tailwind CSS 4
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pré-requisitos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 20+
+- npm 10+
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como rodar o projeto
 
-## Learn More
+1. Instale as dependências:
 
-To learn more about Next.js, take a look at the following resources:
+	`npm install`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Inicie o servidor de desenvolvimento:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+	`npm run dev`
 
-## Deploy on Vercel
+3. Acesse no navegador:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+	[http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts disponíveis
+
+- `npm run dev` — inicia o ambiente de desenvolvimento
+- `npm run build` — gera build de produção
+- `npm run start` — inicia app em modo produção
+- `npm run lint` — executa lint com ESLint
+- `npm run test` — executa testes com Jest
+- `npm run test:watch` — executa testes em modo watch
+
+## Testes
+
+Os testes estão configurados com:
+
+- ambiente `jest-environment-jsdom`
+- setup global em `jest.setup.ts`
+- padrão de arquivos: `**/*.test.ts` e `**/*.test.tsx`
+
+Principais arquivos de teste no projeto:
+
+- `app/componenets/tests/NewTask.test.tsx`
+- `app/componenets/tests/page.test.tsx`
+- `app/componenets/tests/useTaskCounter.test.ts`
+
+## Estrutura principal
+
+`task-app/`
+
+- `app/page.tsx` — página principal
+- `app/componenets/NewTask/NewTask.tsx` — componente de criação de tarefa
+- `app/componenets/hooks/useTaskCounter.ts` — hook para contagem de tarefas
+- `app/componenets/lib/tasks.ts` — utilitários/modelo de tarefas
+- `jest.config.ts` — configuração do Jest
+
+> Observação: o diretório `componenets` está com esse nome no projeto (grafia atual mantida).
+
+## Próximos passos sugeridos
+
+- Adicionar testes para fluxos de erro e edge cases
+- Cobertura de testes com relatório (`--coverage`)
+- Pipeline CI para lint + testes automáticos
